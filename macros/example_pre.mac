@@ -1,0 +1,21 @@
+# esprop pre-init macro (pass with --pre). Geometry / step-limit / physics switches.
+#
+# Interaction vertex: by default every event starts at the origin. Use GENIE's
+# vtxx..vtxt (SI units in gst; event length unit in HepMC3) instead:
+#/es/input/vertexFromFile true
+#/es/input/vertexOffset 0 0 0 m
+
+# Rock: PDG standard rock (Z=11, A=22, 2.65 g/cm3, I=136.4 eV) or any NIST material.
+/es/geom/material StandardRock
+#/es/geom/material G4_SILICON_DIOXIDE
+#/es/geom/density 2.40 g/cm3
+/es/geom/radius 15 km
+
+# Cap the step at the sample spacing (keeps E(s) interpolation exact to one cell).
+/es/record/limitSteps true
+
+# Extra EM processes (esprop turns the first three ON; all are off in stock lists):
+#/physics_lists/em/MuonToMuons true
+#/physics_lists/em/GammaToMuons true
+#/physics_lists/em/PositronToMuons true
+#/physics_lists/em/MuonNuclear true

@@ -1,0 +1,16 @@
+# esprop post-init macro (pass with --post). All values shown are the defaults.
+#
+# E(s) sampling: grid spacing along each muon's own path length.
+/es/record/sampleStep 1 m
+# Muons born below this KE are tracked but not written out.
+/es/record/muonMinKE 0.5 GeV
+# Also write E(s) for recorded non-muon tracks (primaries, charm, taus):
+#/es/record/sampleAllRecorded true
+# Write a track row for ANY particle above this KE (off by default):
+#/es/record/allAboveKE 50 GeV
+
+# Speed vs completeness. Secondaries below these KE are never tracked.
+# Measured cost for a 100 TeV muon: 0.1 GeV -> 26 s, 1 GeV -> 5 s, 10 GeV -> 1 s.
+/es/stack/emKillKE 1 GeV
+/es/stack/hadKillKE 1 GeV
+/es/stack/muonKillKE 0 GeV
